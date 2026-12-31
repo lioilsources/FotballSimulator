@@ -19,3 +19,4 @@ CLAUDE.local.md
 .flutter-plugins-dependencies
 lib/**/secrets.dart
 # devconv:end
+l10n/*.translation
