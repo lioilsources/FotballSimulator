@@ -5,6 +5,13 @@
 > Nálezy níže jsou ověřené headless během Godot 4.7.1 (Linux) — ne jen
 > čtením kódu.
 
+> **Aktualizace 2026-12-31 (ověřeno proti origin/master):** od auditu přibyl Flutter port
+> (`flutter_app/`: iOS/Android release CI z Distribution, web na GitHub Pages pod `/play/`, ikona) — ten tenhle
+> dokument nepokrývá. Godot Fáze 2 (tyče, síť, kamera, foot swing, heatmapa) **nezačala**: `verlet_net.gd`
+> ani `foot_swing.gd` v repu nejsou, tyče nemají kolize, `TIMING_SIGMA` je pořád 0,045 (V1 nehotové).
+> Existující `ci.yml` testuje jen Flutter (analyze + test + debug buildy); headless Godot testy v CI neběží.
+> Poznámky „(ověřeno 2026-12-31)“ níže upřesňují stav jednotlivých položek.
+
 ---
 
 ## 0. Stav projektu (audit)
@@ -67,7 +74,7 @@
 
 - [x] `tests/run_all.sh`: spustí import + všechny `tests/*_test.gd`, agreguje
       exit code, cesta k Godotu z `$GODOT` env (macOS default z CLAUDE.md).
-- [ ] GitHub Actions: `godotengine/godot` 4.7.1 **standard** Linux build
+- [ ] GitHub Actions: `godotengine/godot` 4.7.1 **standard** Linux build *(ověřeno 2026-12-31: nehotové; `ci.yml` je jen Flutter)*
       (GDScript nepotřebuje mono), cache `.godot/`, krok `--import`, pak
       `run_all.sh`. Přesunuto z Fáze 3 sem — bez CI se tuning pass rozbije
       potichu.
@@ -188,10 +195,10 @@ další proměnná, kterou D1/D2 tuning musí vzít v úvahu.
 ### V4 — Údržba / tech-debt
 
 - Sjednotit Godot verzi v dokumentaci (plán říká 4.3+, projekt 4.7).
-- CLAUDE.md: příkazy přes `$GODOT` env, ne natvrdo macOS cesta, aby
-  fungovaly v CI a v cloud sezeních.
+- ~~CLAUDE.md: příkazy přes `$GODOT` env~~ — hotovo (ověřeno 2026-12-31).
 - `debug_trail.gd` a debug kopy 1/2/3 za `OS.is_debug_build()` nebo
   feature flag, aby nešly do release.
+- Debug kopy: `game_state.gd` pořád čte `KEY_1`…, bez `is_debug_build()` (ověřeno 2026-12-31: nehotové).
 - Input map akce místo `KEY_1`/`KEY_A` (umožní touch debug tlačítka).
 
 ---

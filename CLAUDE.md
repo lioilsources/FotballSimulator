@@ -35,7 +35,7 @@ cd flutter_app && flutter test      # Flutter port
 
 Web: `cd flutter_app && flutter build web --base-href /FotballSimulator/play/`; CI `.github/workflows/web.yml`
 nasazuje na GitHub Pages pod `/play/` (jen když je zdroj Pages „GitHub Actions“). Na webu nejde `int` nad 2^53
-ani `1 << 32`, proto PCG32 počítá v 32bitových polovinách (`test/pcg32_web_parity_test.dart`).
+ani `1 << 32`, proto PCG32 počítá v 32bitových polovinách (`flutter_app/test/pcg32_web_parity_test.dart`).
 
 Mobilní export (APK, Xcode projekt, adb): `docs/mobile-export.md`.
 
@@ -50,7 +50,7 @@ Mobilní export (APK, Xcode projekt, adb): `docs/mobile-export.md`.
 
 ## Invarianty
 - Všechny konstanty v `scripts/util/tuning.gd`; core skripty ho preloadují
-  jako `const T` (headless bez autoloadů). Flutter `lib/core/tuning.dart`
+  jako `const T` (headless bez autoloadů). Flutter `flutter_app/lib/core/tuning.dart`
   držet synchronní.
 - Fyzika letu je vlastní integrace (semi-implicit Euler, 120 Hz) —
   RigidBody3D nemá Magnus, nepoužívat.
